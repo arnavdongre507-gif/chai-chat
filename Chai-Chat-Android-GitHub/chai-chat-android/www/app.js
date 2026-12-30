@@ -189,7 +189,20 @@ $('newgroup').onclick = () => {
 };
 
 // Opening animation
-setTimeout(() => { $('splash').style.opacity = 0; setTimeout(() => $('splash').remove(), 500); }, 2600);
+// Opening animation - reliable on mobile
+setTimeout(() => {
+  const splash = document.getElementById('splash');
+  if (splash) {
+    splash.style.opacity = '0';
+    setTimeout(() => splash.remove(), 600);
+  }
+}, 1800);
+
+// Force remove splash after 5 seconds no matter what
+setTimeout(() => {
+  const splash = document.getElementById('splash');
+  if (splash) splash.remove();
+}, 5000);
 
 // Sections and day/night mode
 document.querySelectorAll('nav [data-v]').forEach(b => b.onclick = () => {
