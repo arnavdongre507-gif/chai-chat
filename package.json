@@ -1,0 +1,16 @@
+{
+  "name": "chai-chat-android",
+  "version": "1.0.0",
+  "description": "Chai Chat Android version",
+  "scripts": {
+    "build": "echo 'Assets are already in www/'",
+    "android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
