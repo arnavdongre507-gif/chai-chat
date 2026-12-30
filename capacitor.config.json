@@ -1,0 +1,11 @@
+{
+  "appId": "com.example.chaichat",
+  "appName": "Chai Chat",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
