@@ -19,12 +19,15 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
+        working-directory: Chai-Chat-Android-GitHub/chai-chat-android
         run: npm install
 
       - name: Add Android platform
+        working-directory: Chai-Chat-Android-GitHub/chai-chat-android
         run: npx cap add android
 
       - name: Add required permissions to AndroidManifest
+        working-directory: Chai-Chat-Android-GitHub/chai-chat-android
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i '/<manifest/a\
@@ -37,6 +40,7 @@ jobs:
           <uses-feature android:name="android.hardware.microphone" android:required="false" />' "$MANIFEST"
 
       - name: Sync web assets
+        working-directory: Chai-Chat-Android-GitHub/chai-chat-android
         run: npx cap sync android
 
       - name: Setup Java
@@ -46,12 +50,12 @@ jobs:
           java-version: '17'
 
       - name: Build Debug APK
-        working-directory: android
+        working-directory: Chai-Chat-Android-GitHub/chai-chat-android/android
         run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: chai-chat-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Chai-Chat-Android-GitHub/chai-chat-android/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
